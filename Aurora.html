@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aurora - أورورا</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;600;700&family=Tajawal:wght@300;400;500;700&display=swap');
+
+        :root {
+            --gold: #f0c27a;
+            --purple: #7b2d8b;
+            --pink: #e84393;
+            --blue: #4ecdc4;
+            --deep: #1a1a2e;
+            --bg: #0d0d1a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--bg);
+            font-family: 'Tajawal', sans-serif;
+            color: #fff;
+            overflow-x: hidden;
+            cursor: default;
+        }
+
+        /* خلفية متحركة مموجة */
+        .aurora-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(ellipse at 20% 50%, rgba(123, 45, 139, 0.4) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(78, 205, 196, 0.3) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 80%, rgba(232, 67, 147, 0.3) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(240, 194, 122, 0.15) 0%, transparent 70%);
+            animation: auroraMove 12s ease-in-out infinite;
+        }
+
+        @keyframes auroraMove {
+            0%,
+            100% {
+                transform: scale(1) rotate(0deg);
+            }
+            25% {
+                transform: scale(1.1) rotate(2deg);
+            }
+            50% {
+                transform: scale(1.05) rotate(-1deg);
+            }
+            75% {
+                transform: scale(1.12) rotate(1deg);
+            }
+        }
+
+        /* جزيئات مضيئة */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            animation: floatUp linear infinite;
+            opacity: 0;
+            filter: blur(2px);
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) scale(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-10vh) scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        /* الهيدر */
+        .header {
+            text-align: center;
+            padding: 40px 20px 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .brand-name {
+            font-family: 'El Messiri', serif;
+            font-size: clamp(3rem, 8vw, 7rem);
+            font-weight: 700;
+            letter-spacing: 6px;
+            background: linear-gradient(135deg,
+                    #f0c27a 0%,
+                    #f9d423 15%,
+                    #fff 30%,
+                    #e84393 45%,
+                    #f0c27a 55%,
+                    #4ecdc4 70%,
+                    #fff 85%,
+                    #f0c27a 100%);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 4s ease-in-out infinite, glowPulse 2s ease-in-out infinite;
+            text-shadow: none;
+            filter: drop-shadow(0 0 25px rgba(240, 194, 122, 0.5));
+            margin-bottom: 5px;
+        }
+
+        @keyframes shimmer {
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+            25% {
+                background-position: 100% 0%;
+            }
+            50% {
+                background-position: 100% 100%;
+            }
+            75% {
+                background-position: 0% 100%;
+            }
+        }
+
+        @keyframes glowPulse {
+            0%,
+            100% {
+                filter: drop-shadow(0 0 25px rgba(240, 194, 122, 0.5)) drop-shadow(0 0 50px rgba(232, 67, 147, 0.3));
+            }
+            50% {
+                filter: drop-shadow(0 0 40px rgba(240, 194, 122, 0.8)) drop-shadow(0 0 70px rgba(78, 205, 196, 0.5)) drop-shadow(0 0 30px rgba(232, 67, 147, 0.6));
+            }
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.7);
+            letter-spacing: 3px;
+            margin-top: 5px;
+            font-weight: 300;
+        }
+
+        /* نافيجيشن */
+        .nav-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            padding: 20px;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: rgba(13, 13, 26, 0.7);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-tab {
+            padding: 12px 24px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            font-weight: 500;
+            font-size: 0.95rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        .nav-tab::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .nav-tab:hover::before {
+            left: 100%;
+        }
+
+        .nav-tab:hover,
+        .nav-tab.active {
+            background: linear-gradient(135deg, rgba(240, 194, 122, 0.3), rgba(232, 67, 147, 0.3));
+            border-color: rgba(240, 194, 122, 0.6);
+            box-shadow: 0 0 25px rgba(240, 194, 122, 0.3), inset 0 0 15px rgba(240, 194, 122, 0.1);
+            transform: translateY(-2px);
+        }
+
+        /* المحتوى */
+        .main-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .section {
+            display: none;
+            animation: fadeSlideIn 0.6s ease-out;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-title {
+            font-family: 'El Messiri', serif;
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, #f0c27a, #e84393, #4ecdc4);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 2px;
+        }
+
+        /* بطاقات المنتجات */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 18px;
+        }
+
+        .product-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 20px;
+            padding: 20px 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .product-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg,
+                    transparent,
+                    rgba(240, 194, 122, 0.1),
+                    transparent,
+                    rgba(232, 67, 147, 0.1),
+                    transparent,
+                    rgba(78, 205, 196, 0.1),
+                    transparent);
+            animation: cardSpin 8s linear infinite;
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        .product-card:hover::after {
+            opacity: 1;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(240, 194, 122, 0.5);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4), 0 0 30px rgba(240, 194, 122, 0.2), 0 0 60px rgba(232, 67, 147, 0.15);
+        }
+
+        @keyframes cardSpin {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .product-icon {
+            font-size: 2.5rem;
+            margin-bottom: 12px;
+            position: relative;
+            z-index: 1;
+            animation: iconFloat 3s ease-in-out infinite;
+            display: inline-block;
+        }
+
+        @keyframes iconFloat {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+
+        .product-card:nth-child(even) .product-icon {
+            animation-delay: 0.5s;
+        }
+        .product-card:nth-child(3n) .product-icon {
+            animation-delay: 1s;
+        }
+
+        .product-name {
+            font-weight: 600;
+            font-size: 1rem;
+            position: relative;
+            z-index: 1;
+            color: #fff;
+            line-height: 1.4;
+        }
+
+        .product-size {
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.5);
+            margin-top: 5px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .product-card .hover-glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 0;
+            height: 0;
+            background: radial-gradient(circle, rgba(240, 194, 122, 0.5), transparent);
+            border-radius: 50%;
+            transition: all 0.6s ease-out;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .product-card:hover .hover-glow {
+            width: 300px;
+            height: 300px;
+        }
+
+        /* قسم فرعي */
+        .subcategory {
+            margin-bottom: 35px;
+        }
+
+        .subcategory-title {
+            font-size: 1.2rem;
+            color: rgba(240, 194, 122, 0.9);
+            margin-bottom: 15px;
+            padding-right: 15px;
+            border-right: 3px solid rgba(240, 194, 122, 0.5);
+            letter-spacing: 1px;
+        }
+
+        /* معلومات إضافية */
+        .info-banner {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 20px;
+            margin: 30px 0;
+            text-align: center;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            line-height: 1.8;
+        }
+
+        .info-banner span {
+            color: #f0c27a;
+            font-weight: 600;
+        }
+
+        .glow-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #f0c27a;
+            margin: 0 5px;
+            animation: dotPulse 1.5s ease-in-out infinite;
+            box-shadow: 0 0 10px #f0c27a;
+        }
+
+        @keyframes dotPulse {
+            0%,
+            100% {
+                box-shadow: 0 0 5px #f0c27a;
+            }
+            50% {
+                box-shadow: 0 0 20px #f0c27a, 0 0 40px #e84393;
+            }
+        }
+
+        /* الفوتر */
+        .footer {
+            text-align: center;
+            padding: 30px;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.85rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* تأثير الضغط */
+        .ripple {
+            position: fixed;
+            border-radius: 50%;
+            background: rgba(240, 194, 122, 0.4);
+            transform: scale(0);
+            animation: rippleEffect 0.8s ease-out forwards;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        @keyframes rippleEffect {
+            to {
+                transform: scale(6);
+                opacity: 0;
+            }
+        }
+
+        /* سكرول بار */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0d0d1a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #f0c27a, #e84393, #4ecdc4);
+            border-radius: 10px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+                gap: 12px;
+            }
+            .product-card {
+                padding: 15px 10px;
+                border-radius: 16px;
+            }
+            .product-icon {
+                font-size: 2rem;
+            }
+            .product-name {
+                font-size: 0.85rem;
+            }
+            .nav-tab {
+                padding: 10px 16px;
+                font-size: 0.8rem;
+            }
+            .section-title {
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+            .brand-name {
+                font-size: 2.5rem;
+                letter-spacing: 3px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- خلفية أورورا -->
+    <div class="aurora-bg"></div>
+
+    <!-- جزيئات -->
+    <div class="particles" id="particles"></div>
+
+    <!-- هيدر -->
+    <header class="header">
+        <h1 class="brand-name">AURORA</h1>
+        <p class="subtitle">أورورا <span class="glow-dot"></span> شموع وكونكريت وفواحات</p>
+    </header>
+
+    <!-- نافيجيشن -->
+    <nav class="nav-tabs" id="navTabs">
+        <div class="nav-tab active" data-section="candles">🕯️ الشموع</div>
+        <div class="nav-tab" data-section="concrete">🪨 الكونكريت</div>
+        <div class="nav-tab" data-section="diffusers">🌸 الفواحات</div>
+        <div class="nav-tab" data-section="jars">🫙 جارات الشمع</div>
+        <div class="nav-tab" data-section="distributions">🎁 توزيعات</div>
+    </nav>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="main-container">
+
+        <!-- قسم الشموع -->
+        <section class="section active" id="candles">
+            <h2 class="section-title">✨ الشموع ✨</h2>
+
+            <div class="subcategory">
+                <h3 class="subcategory-title">🌹 وردة جوري</h3>
+                <div class="products-grid" id="jouri-candles"></div>
+            </div>
+
+            <div class="subcategory">
+                <h3 class="subcategory-title">🌻 ورود متنوعة</h3>
+                <div class="products-grid" id="mixed-roses"></div>
+            </div>
+
+            <div class="subcategory">
+                <h3 class="subcategory-title">💖 أشكال متنوعة</h3>
+                <div class="products-grid" id="shape-candles"></div>
+            </div>
+
+            <div class="subcategory">
+                <h3 class="subcategory-title">💝 مجموعات</h3>
+                <div class="products-grid" id="set-candles"></div>
+            </div>
+
+            <div class="info-banner">
+                🕯️ أنواع الشمع المتاحة: <span>رملي | نخيل | صويا | جيل</span> | متاح <span>معطر</span> و <span>غير معطر</span>
+                <br>💡 أي قطعة كونكريت نقدر نصب فيها شمع بردو!
+            </div>
+        </section>
+
+        <!-- قسم الكونكريت -->
+        <section class="section" id="concrete">
+            <h2 class="section-title">🪨 الكونكريت 🪨</h2>
+
+            <div class="subcategory">
+                <h3 class="subcategory-title">🍽️ صواني</h3>
+                <div class="products-grid" id="trays-concrete"></div>
+            </div>
+
+            <div class="subcategory">
+                <h3 class="subcategory-title">🧴 كوسترات</h3>
+                <div class="products-grid" id="coasters-concrete"></div>
+            </div>
+
+            <div class="subcategory">
+                <h3 class="subcategory-title">🏺 فازات وديكور</h3>
+                <div class="products-grid" id="vases-concrete"></div>
+            </div>
+
+            <div class="subcategory">
+                <h3 class="subcategory-title">🌟 أشكال خاصة</h3>
+                <div class="products-grid" id="special-concrete"></div>
+            </div>
+
+            <div class="subcategory">
+                <h3 class="subcategory-title">💍 قوالب ومناسبات</h3>
+                <div class="products-grid" id="molds-concrete"></div>
+            </div>
+
+            <div class="info-banner">
+                🪨 كل قطع الكونكريت <span>يدوية الصنع</span> | متاح صب شمع داخل أي قطعة | خامات عالية الجودة
+            </div>
+        </section>
+
+        <!-- قسم الفواحات -->
+        <section class="section" id="diffusers">
+            <h2 class="section-title">🌸 فواحات الدولاب والعربيات 🌸</h2>
+
+            <div class="subcategory">
+                <h3 class="subcategory-title">🍓 أشكال الفواكه والحلويات</h3>
+                <div class="products-grid" id="food-diffusers"></div>
+            </div>
+
+            <div class="subcategory">
+                <h3 class="subcategory-title">⭐ أشكال هندسية</h3>
+                <div class="products-grid" id="shape-diffusers"></div>
+            </div>
+
+            <div class="info-banner">
+                🌸 فواحات <span>دولاب</span> و <span>عربيات</span> | روائح تدوم طويلاً | تصميمات أنيقة
+            </div>
+        </section>
+
+        <!-- قسم الجارات -->
+        <section class="section" id="jars">
+            <h2 class="section-title">🫙 جارات الشمع 🫙</h2>
+            <div class="products-grid" id="jars-products"></div>
+            <div class="info-banner">
+                🫙 جارات <span>زجاج</span> و <span>أكريليك</span> | متاح شمع معطر وغير معطر | بتصميمات راقية
+            </div>
+        </section>
+
+        <!-- قسم التوزيعات -->
+        <section class="section" id="distributions">
+            <h2 class="section-title">🎁 توزيعات المناسبات 🎁</h2>
+            <div class="products-grid" id="distributions-products"></div>
+            <div class="info-banner">
+                🎁 توزيعات <span>خطوبة</span> | <span>سبوع</span> | <span>أي مناسبة</span> | تغليف فاخر وحسب الطلب
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>© 2026  جميع الحقوق محفوظة <span style="color:#f0c27a;">+20 10 23067939</span></p>
+    </footer>
+
+    <script>
+        // ============ البيانات ============
+        const whatsappNumber = "+201023067939";
+
+        const productsData = {
+            // الشموع - وردة جوري
+            jouriCandles: [
+                { name: "وردة جوري كبيرة", icon: "🌹", size: "كبيرة" },
+                { name: "وردة جوري وسط", icon: "🌹", size: "وسط" },
+                { name: "وردة جوري صغيرة", icon: "🌷", size: "صغيرة" },
+            ],
+            // ورود متنوعة
+            mixedRoses: [
+                { name: "وردة بلدي كبيرة", icon: "🏵️", size: "كبيرة" },
+                { name: "وردة بلدي وسط", icon: "🏵️", size: "وسط" },
+                { name: "وردة عباد شمس", icon: "🌻", size: "" },
+            ],
+            // أشكال شموع
+            shapeCandles: [
+                { name: "بابلز كبير", icon: "🫧", size: "كبير" },
+                { name: "بابلز صغير", icon: "🫧", size: "صغير" },
+                { name: "قلب كبير", icon: "❤️", size: "كبير" },
+                { name: "قلب صغير", icon: "❤️", size: "صغير" },
+                { name: "كابلز", icon: "💑", size: "" },
+                { name: "بوكيه شمع", icon: "💐", size: "" },
+            ],
+            // مجموعات
+            setCandles: [
+                { name: "ورود صغيرة 7 قطع", icon: "🌸🌸🌸", size: "7 أشكال مختلفة" },
+            ],
+
+            // الكونكريت - صواني
+            traysConcrete: [
+                { name: "صنية بيضاوية كبيرة", icon: "🥘", size: "كبيرة" },
+                { name: "صنية بيضاوية صغيرة", icon: "🥘", size: "صغيرة" },
+                { name: "صنية مربعات", icon: "🔲", size: "" },
+                { name: "صنية دائرية كبيرة", icon: "⚪", size: "كبيرة" },
+            ],
+            // كوسترات
+            coastersConcrete: [
+                { name: "كوستر ملكي", icon: "👑", size: "" },
+                { name: "كوستر سحابة", icon: "☁️", size: "شكل 1" },
+                { name: "كوستر سحابة شكل تاني", icon: "☁️", size: "شكل 2" },
+                { name: "كوستر قوس قزح", icon: "🌈", size: "" },
+                { name: "كوستر بابلز", icon: "🫧", size: "" },
+            ],
+            // فازات وديكور
+            vasesConcrete: [
+                { name: "مفكر", icon: "📔", size: "" },
+                { name: "سكرية", icon: "🍬", size: "" },
+                { name: "فازة بتيوب", icon: "🏺", size: "" },
+                { name: "فازة مخططة", icon: "🏺", size: "مخططة" },
+                { name: "فازة كبيرة بابلز", icon: "🏺", size: "بابلز كبير" },
+                { name: "فازة كبيرة مخططة", icon: "🏺", size: "مخططة شكل تاني" },
+                { name: "شكل دائري بغطاء", icon: "🔮", size: "" },
+            ],
+            // أشكال خاصة
+            specialConcrete: [
+                { name: "نجمة", icon: "⭐", size: "" },
+                { name: "وردة", icon: "🌹", size: "" },
+                { name: "صدفة", icon: "🐚", size: "" },
+                { name: "صدفة بحر", icon: "🐚", size: "بحر" },
+                { name: "نيزك", icon: "☄️", size: "" },
+                { name: "مبخرة", icon: "🔥", size: "" },
+                { name: "مروحة", icon: "🪭", size: "" },
+                { name: "قلب بغطاء", icon: "💝", size: "" },
+                { name: "شكل سداسي", icon: "⬡", size: "" },
+                { name: "شكل ما لا نهاية", icon: "♾️", size: "you and me" },
+                { name: "قلب", icon: "❤️", size: "" },
+                { name: "حروف", icon: "🔤", size: "" },
+                { name: "شكل بيت", icon: "🏠", size: "" },
+            ],
+            // قوالب ومناسبات
+            moldsConcrete: [
+                { name: "قوالب دبل الخطوبة", icon: "💍", size: "" },
+                { name: "شكل قارب", icon: "⛵", size: "" },
+            ],
+
+            // الفواحات
+            foodDiffusers: [
+                { name: "فواحة فراولات", icon: "🍓", size: "" },
+                { name: "فواحة توت", icon: "🫐", size: "" },
+                { name: "فواحة شكولاتة", icon: "🍫", size: "" },
+                { name: "فواحة هدية", icon: "🎁", size: "" },
+            ],
+            shapeDiffusers: [
+                { name: "فواحة نجمة", icon: "⭐", size: "" },
+                { name: "فواحة دائري", icon: "⚪", size: "" },
+                { name: "فواحة بيضاوي", icon: "🥚", size: "" },
+                { name: "فواحة مستطيل", icon: "📏", size: "" },
+                { name: "فواحة مربع", icon: "🔲", size: "" },
+                { name: "فواحة سداسي", icon: "⬡", size: "" },
+            ],
+
+            // جارات الشمع
+            jarsProducts: [
+                { name: " جارة زجاج", icon: "🫙", size: "زجاج" },
+                { name: " جارة أكريليك", icon: "🫙", size: "أكريليك" },
+                { name: " جارة شمع معطر", icon: "🕯️", size: "معطر" },
+                { name: " جارة شمع غير معطر", icon: "🕯️", size: "غير معطر" },
+            ],
+
+            // توزيعات
+            distributionsProducts: [
+                { name: "توزيعة خطوبة", icon: "💍", size: "" },
+                { name: "توزيعة سبوع", icon: "👶", size: "" },
+                { name: "توزيعة مناسبة خاصة", icon: "🎉", size: "أي مناسبة" },
+                { name: "توزيعة مخصصة", icon: "🎀", size: "حسب الطلب" },
+            ],
+        };
+
+        // ============ دوال ============
+        function createProductCard(product) {
+            const card = document.createElement('div');
+            card.className = 'product-card';
+            card.innerHTML = `
+                        <div class="hover-glow"></div>
+                        <div class="product-icon">${product.icon}</div>
+                        <div class="product-name">${product.name}</div>
+                        ${product.size ? `<div class="product-size">${product.size}</div>` : ''}
+                    `;
+            card.addEventListener('click', function(e) {
+                createRipple(e);
+                openWhatsApp(product.name);
+            });
+            return card;
+        }
+
+        function populateGrid(gridId, products) {
+            const grid = document.getElementById(gridId);
+            if (!grid) return;
+            grid.innerHTML = '';
+            products.forEach(product => {
+                grid.appendChild(createProductCard(product));
+            });
+        }
+
+        function openWhatsApp(productName) {
+            const message = encodeURIComponent(`مرحباً، أنا مهتم بـ: ${productName} من أورورا 🌸`);
+            const url = `https://wa.me/${whatsappNumber}?text=${message}`;
+            window.open(url, '_blank');
+        }
+
+        // تأثير ripple عند الضغط
+        function createRipple(e) {
+            const ripple = document.createElement('div');
+            ripple.className = 'ripple';
+            ripple.style.left = e.clientX + 'px';
+            ripple.style.top = e.clientY + 'px';
+            ripple.style.width = '20px';
+            ripple.style.height = '20px';
+            document.body.appendChild(ripple);
+            setTimeout(() => ripple.remove(), 800);
+        }
+
+        // ============ تهيئة كل الأقسام ============
+        function initAllSections() {
+            // الشموع
+            populateGrid('jouri-candles', productsData.jouriCandles);
+            populateGrid('mixed-roses', productsData.mixedRoses);
+            populateGrid('shape-candles', productsData.shapeCandles);
+            populateGrid('set-candles', productsData.setCandles);
+
+            // الكونكريت
+            populateGrid('trays-concrete', productsData.traysConcrete);
+            populateGrid('coasters-concrete', productsData.coastersConcrete);
+            populateGrid('vases-concrete', productsData.vasesConcrete);
+            populateGrid('special-concrete', productsData.specialConcrete);
+            populateGrid('molds-concrete', productsData.moldsConcrete);
+
+            // الفواحات
+            populateGrid('food-diffusers', productsData.foodDiffusers);
+            populateGrid('shape-diffusers', productsData.shapeDiffusers);
+
+            // الجارات
+            populateGrid('jars-products', productsData.jarsProducts);
+
+            // التوزيعات
+            populateGrid('distributions-products', productsData.distributionsProducts);
+        }
+
+        // ============ نافيجيشن ============
+        const navTabs = document.querySelectorAll('.nav-tab');
+        const sections = document.querySelectorAll('.section');
+
+        navTabs.forEach(tab => {
+            tab.addEventListener('click', function(e) {
+                createRipple(e);
+                const targetSection = this.getAttribute('data-section');
+
+                // تحديث التابات
+                navTabs.forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+
+                // تحديث الأقسام
+                sections.forEach(section => {
+                    section.classList.remove('active');
+                    if (section.id === targetSection) {
+                        section.classList.add('active');
+                    }
+                });
+            });
+        });
+
+        // ============ جزيئات الخلفية ============
+        function createParticles() {
+            const container = document.getElementById('particles');
+            const colors = ['#f0c27a', '#e84393', '#4ecdc4', '#fff', '#f9d423', '#7b2d8b'];
+            const particleCount = 45;
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                const size = Math.random() * 6 + 2;
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                particle.style.boxShadow = `0 0 ${size * 3}px ${particle.style.backgroundColor}`;
+                particle.style.animationDuration = Math.random() * 12 + 8 + 's';
+                particle.style.animationDelay = Math.random() * 12 + 's';
+                container.appendChild(particle);
+            }
+        }
+
+        // ============ تأثيرات إضافية ============
+        document.addEventListener('click', function(e) {
+            if (e.target.closest('.product-card') || e.target.closest('.nav-tab')) {
+                // الـ ripple يتم إنشاؤه في دوال منفصلة
+            } else {
+                createRipple(e);
+            }
+        });
+
+        // ============ بدء التشغيل ============
+        initAllSections();
+        createParticles();
+        console.log('✨ كل المنتجات متاحة للطلب - اضغط على أي منتج للتواصل مباشرة');
+    </script>
+</body>
+</html>
